@@ -1,12 +1,3 @@
-"""
-Сервис «Смена профессии».
-Запуск:  python main.py   →  http://127.0.0.1:8000
-
-Необязательные переменные окружения (для блока «Вакансии на рынке»):
-  HH_TOKEN  — токен приложения hh.ru (dev.hh.ru)
-  SJ_KEY    — ключ приложения SuperJob (api.superjob.ru)
-Без них подбор профессий и курсов работает полностью, не работает только блок с вакансиями.
-"""
 import os
 import sqlite3
 import statistics
@@ -26,8 +17,16 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 INDEX_PATH = os.path.join(BASE_DIR, "index.html")
 DB_PATH = os.path.join(BASE_DIR, "database.db")
 
-HH_TOKEN = os.getenv("HH_TOKEN", "")
-SJ_KEY = os.getenv("SJ_KEY", "")
+# Если задан готовый токен HH_TOKEN, он имеет приоритет.
+# Иначе токен приложения будет запрошен по Client ID / Client Secret
+# при первом обращении к вакансиям и сохранён в памяти процесса.
+HH_TOKEN = os.getenv("HH_TOKEN", "").strip()
+HH_CLIENT_ID = os.getenv("HH_CLIENT_ID", "").strip()
+HH_CLIENT_SECRET = os.getenv("HH_CLIENT_SECRET", "").strip()
+SJ_KEY = os.getenv("SJ_KEY", "").strip()
+
+_hh_access_token = HH_TOKEN
+_hh_token_lock = None
 
 # ---------------------------------------------------------------------------
 # БАЗА ЗНАНИЙ: навыки, профессии, курсы
@@ -521,21 +520,92 @@ _vac_cache = {}
 CACHE_TTL = 600  # секунд
 
 
+async def get_hh_access_token():
+    """Получает токен приложения HH.ru по client_credentials и кеширует его в памяти."""
+    global _hh_access_token, _hh_token_lock
+
+    if _hh_access_token:
+        return _hh_access_token
+    if not HH_CLIENT_ID or not HH_CLIENT_SECRET:
+        return ""
+
+    if _hh_token_lock is None:
+        import asyncio
+        _hh_token_lock = asyncio.Lock()
+
+    async with _hh_token_lock:
+        if _hh_access_token:
+            return _hh_access_token
+
+        headers = {
+            "User-Agent": "SmenaProfessii/1.0 (student project)",
+            "Content-Type": "application/x-www-form-urlencoded",
+        }
+        payload = {
+            "grant_type": "client_credentials",
+            "client_id": HH_CLIENT_ID,
+            "client_secret": HH_CLIENT_SECRET,
+        }
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            response = await client.post(
+                "https://api.hh.ru/token",
+                data=payload,
+                headers=headers,
+            )
+
+        if response.status_code == 400:
+            raise RuntimeError(
+                "HH.ru не принял Client ID / Client Secret. "
+                "Проверь HH_CLIENT_ID и HH_CLIENT_SECRET в Render."
+            )
+        if response.status_code == 403:
+            raise RuntimeError(
+                "HH.ru не выдал токен (403). Возможно, превышен лимит запросов "
+                "на получение токена. Не перезапускай сервис многократно; "
+                "проверь актуальный токен в кабинете dev.hh.ru."
+            )
+        if response.status_code >= 400:
+            raise RuntimeError(
+                f"HH.ru не выдал токен приложения (HTTP {response.status_code})."
+            )
+
+        token = response.json().get("access_token")
+        if not token:
+            raise RuntimeError("HH.ru вернул ответ без access_token.")
+
+        _hh_access_token = token
+        return _hh_access_token
+
+
 async def fetch_hh(query: str):
     headers = {"User-Agent": "SmenaProfessii/1.0 (student project)"}
-    if HH_TOKEN:
-        headers["Authorization"] = f"Bearer {HH_TOKEN}"
+    token = await get_hh_access_token()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
     params = {"text": query, "area": 113, "per_page": 20, "order_by": "publication_time"}
-    async with httpx.AsyncClient(timeout=8.0) as client:
-        r = await client.get("https://api.hh.ru/vacancies", params=params, headers=headers)
-    if r.status_code in (401, 403):
-        raise RuntimeError("hh.ru требует токен приложения (переменная HH_TOKEN)")
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        r = await client.get(
+            "https://api.hh.ru/vacancies",
+            params=params,
+            headers=headers,
+        )
+
+    if r.status_code == 401:
+        raise RuntimeError(
+            "HH.ru отклонил токен (401). Проверь HH_TOKEN или Client ID / Client Secret."
+        )
+    if r.status_code == 403:
+        raise RuntimeError(
+            "HH.ru запретил запрос (403). Возможно, у приложения нет доступа к этому методу."
+        )
+
     r.raise_for_status()
     data = r.json()
     items, salaries = [], []
     for it in data.get("items", []):
         s = it.get("salary") or {}
-        vals = [v for v in (s.get("from"), s.get("to")) if v]
+        vals = [v for v in (s.get("from"), s.get("to")) if v is not None]
         if vals and s.get("currency") in ("RUR", "RUB"):
             salaries.append(sum(vals) / len(vals))
         items.append({
@@ -543,7 +613,12 @@ async def fetch_hh(query: str):
             "company": (it.get("employer") or {}).get("name", "Не указана"),
             "url": it.get("alternate_url"),
         })
-    return {"source": "hh.ru", "total": data.get("found", len(items)), "items": items[:5], "salaries": salaries}
+    return {
+        "source": "hh.ru",
+        "total": data.get("found", len(items)),
+        "items": items[:5],
+        "salaries": salaries,
+    }
 
 
 async def fetch_superjob(query: str):
