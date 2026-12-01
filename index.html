@@ -3,182 +3,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Смена профессии — подбор пути</title>
+<title>Смена профессии</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F4F6F1;
+    --bg: #F4F2EE;
     --surface: #FFFFFF;
-    --text: #18221C;
-    --muted: #5B695F;
-    --forest: #2B5742;
-    --forest-soft: #E0ECE3;
-    --amber: #B9781F;
-    --amber-soft: #F5E6CC;
-    --border: #DCE2D8;
-    --track: #E6EAE2;
-    --on-forest: #F4F6F1;
-    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ink: #1A2230;
+    --muted: #5E6877;
+    --line: #D9DCE1;
+    --accent: #1E5A8C;
+    --accent-soft: #E3EDF6;
+    --warn-bg: #FBF1DC;
+    --warn-ink: #6B4A0B;
+    --on-accent: #FFFFFF;
+    --mid: #C2711A;
+    --low: #8A94A3;
+    --chip-l: 36%;
+    --chip-s: 52%;
+    --chip-fg: #FFFFFF;
+    font-family: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #111713;
-      --surface: #19211B;
-      --text: #E9ECE6;
-      --muted: #93A598;
-      --forest: #79B494;
-      --forest-soft: #1F2D24;
-      --amber: #E3A64F;
-      --amber-soft: #382C19;
-      --border: #28322B;
-      --track: #222B24;
-      --on-forest: #0F1611;
+      --bg: #15171B;
+      --surface: #1B1F26;
+      --ink: #E6E8EB;
+      --muted: #98A1AE;
+      --line: #2B313A;
+      --accent: #7FB2DE;
+      --accent-soft: #1E2D3D;
+      --warn-bg: #33290F;
+      --warn-ink: #E6C98A;
+      --on-accent: #10161D;
+      --mid: #E3A64F;
+      --low: #6F7A8A;
+      --chip-l: 66%;
+      --chip-s: 48%;
+      --chip-fg: #10161D;
     }
   }
 
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
-  .page { max-width: 1120px; margin: 0 auto; padding: 44px 24px 72px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; font-size: 16px; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  header { margin-bottom: 36px; }
-  .kicker { font-size: 14px; font-weight: 600; color: var(--forest); margin-bottom: 10px; }
-  h1 {
-    font-family: 'Fraunces', Georgia, serif; font-weight: 500;
-    font-size: clamp(30px, 5vw, 46px); line-height: 1.1; letter-spacing: -0.015em;
-    margin: 0 0 12px; max-width: 18ch;
-  }
-  .lede { color: var(--muted); font-size: 17px; margin: 0; max-width: 52ch; }
+  .page { max-width: 1160px; margin: 0 auto; padding: 40px 24px 64px; }
 
-  .layout { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 32px; align-items: start; }
+  header { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.12; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 10px; max-width: 24ch; }
+  .lede { margin: 0; color: var(--muted); max-width: 58ch; }
+  .stat { margin: 14px 0 0; font-size: 14.5px; color: var(--muted); }
+  .stat b { color: var(--ink); font-weight: 600; }
 
-  /* ---------- панель навыков ---------- */
-  .skills-panel {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 22px; position: sticky; top: 20px;
-    max-height: calc(100vh - 40px); display: flex; flex-direction: column;
-  }
-  h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 21px; margin: 0 0 4px; }
-  .hint { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 40px; align-items: start; }
+
+  /* ---------- навыки ---------- */
+  .skills-panel { position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
+  h2 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+  .hint { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
   .search {
-    width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px;
-    background: var(--bg); color: var(--text); font: inherit; font-size: 14px; margin-bottom: 12px;
+    width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 4px;
+    background: var(--surface); color: var(--ink); font: inherit; font-size: 14.5px; margin-bottom: 14px;
   }
-  .search:focus { outline: 2px solid var(--forest); outline-offset: 1px; }
-  .groups { overflow-y: auto; flex: 1; padding-right: 4px; margin-right: -4px; }
-  .group { margin-bottom: 16px; }
-  .group h3 { font-size: 12.5px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .groups { overflow-y: auto; flex: 1; padding-right: 6px; margin-right: -6px; }
+  .group { margin-bottom: 18px; }
+  .group h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+  .group h3::before { content: ''; width: 10px; height: 10px; border-radius: 2px; background: hsl(var(--h, 210) var(--chip-s) var(--chip-l)); flex: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
   .chip {
-    border: 1px solid var(--border); background: transparent; color: var(--text);
-    padding: 6px 12px; border-radius: 18px; font: inherit; font-size: 13.5px; cursor: pointer;
-    transition: border-color .15s, background .15s;
+    border: 1px solid var(--line); background: var(--surface);
+    padding: 5px 10px; border-radius: 4px; font-size: 14px; cursor: pointer;
   }
-  .chip:hover { border-color: var(--forest); }
-  .chip.active { background: var(--forest-soft); border-color: var(--forest); color: var(--forest); font-weight: 600; }
+  .chip { transition: background .12s, border-color .12s, transform .12s; }
+  .chip:hover { border-color: hsl(var(--h, 210) var(--chip-s) var(--chip-l)); }
+  .chip:active { transform: scale(.96); }
+  .chip.active { background: hsl(var(--h, 210) var(--chip-s) var(--chip-l)); border-color: transparent; color: var(--chip-fg); font-weight: 500; }
   .chip[hidden], .group[hidden] { display: none; }
 
-  .actions { padding-top: 14px; margin-top: 8px; border-top: 1px solid var(--border); }
-  .actions-row { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: var(--muted); margin-bottom: 10px; }
-  .link-btn { background: none; border: none; color: var(--muted); font: inherit; font-size: 13.5px; text-decoration: underline; cursor: pointer; padding: 0; }
+  .actions { padding-top: 14px; margin-top: 6px; border-top: 1px solid var(--line); }
+  .actions-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+  .link-btn { background: none; border: none; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; font-size: 14px; }
   .primary {
-    width: 100%; background: var(--forest); color: var(--on-forest); border: none;
-    padding: 13px; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+    width: 100%; background: var(--accent); color: var(--on-accent); border: none;
+    padding: 12px; border-radius: 4px; font-size: 15px; font-weight: 600; cursor: pointer;
   }
-  .primary:disabled { opacity: .4; cursor: not-allowed; }
+  .primary:disabled { opacity: .35; cursor: not-allowed; }
 
   /* ---------- результаты ---------- */
-  .results-title { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 24px; margin: 0 0 4px; }
-  .results-sub { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; }
-  .placeholder {
-    border: 1px dashed var(--border); border-radius: 14px; padding: 48px 28px;
-    color: var(--muted); text-align: center; font-size: 15px;
-  }
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--border);
-    border-radius: 12px; padding: 20px 22px; margin-bottom: 14px;
-    animation: rise .35s ease both;
-  }
-  .card.high { border-left-color: var(--forest); }
-  .card.mid { border-left-color: var(--amber); }
-  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .results-title { font-size: 22px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .results-sub { color: var(--muted); font-size: 14.5px; margin: 0 0 14px; max-width: 60ch; }
+  .placeholder { border: 1px dashed var(--line); border-radius: 4px; padding: 40px 24px; color: var(--muted); font-size: 15px; }
 
-  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .card-title { font-size: 18px; font-weight: 600; margin: 0; }
-  .card-pct { font-family: 'Fraunces', Georgia, serif; font-size: 24px; color: var(--forest); white-space: nowrap; }
-  .card.mid .card-pct { color: var(--amber); }
-  .card.low .card-pct { color: var(--muted); }
-  .card-desc { color: var(--muted); font-size: 14.5px; margin: 2px 0 12px; }
-  .track { height: 6px; background: var(--track); border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
-  .fill { height: 100%; background: var(--forest); border-radius: 4px; }
-  .card.mid .fill { background: var(--amber); }
-  .card.low .fill { background: var(--muted); }
-
-  .label { font-size: 12.5px; font-weight: 600; color: var(--muted); margin: 14px 0 6px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag { background: var(--forest-soft); color: var(--forest); font-size: 13px; padding: 3px 10px; border-radius: 12px; }
-  .gap { display: flex; flex-direction: column; gap: 6px; }
-  .gap-item { display: flex; justify-content: space-between; gap: 14px; padding: 9px 12px; background: var(--bg); border-radius: 8px; font-size: 14px; }
-  .gap-skill { font-weight: 500; }
-  .gap-course { color: var(--muted); text-align: right; }
-  .course-line { margin-bottom: 2px; }
-  .course-hint { font-size: 13px; margin-bottom: 4px; }
-  .card-note { font-size: 13.5px; color: var(--text); background: var(--amber-soft); border-radius: 8px; padding: 8px 12px; margin: 0 0 12px; }
-  .more-btn {
-    display: block; width: 100%; margin: 6px 0 14px; padding: 12px; background: transparent; color: var(--forest);
-    border: 1px solid var(--border); border-radius: 10px; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
+  .list { border-top: 2px solid var(--ink); }
+  .row { border-bottom: 1px solid var(--line); }
+  .row details { }
+  .row summary {
+    display: grid; grid-template-columns: 76px minmax(0, 1fr) 20px; gap: 16px; align-items: start;
+    padding: 18px 10px; cursor: pointer; list-style: none; transition: background .12s;
   }
-  .more-btn:hover { border-color: var(--forest); }
-  .course-link { color: var(--forest); text-decoration: none; font-weight: 500; }
-  .course-link:hover { text-decoration: underline; }
-  .done { font-size: 14px; color: var(--forest); margin: 12px 0 0; }
+  .row summary::-webkit-details-marker { display: none; }
+  .row summary:hover { background: var(--surface); }
+  .row summary:hover .name { text-decoration: underline; text-underline-offset: 3px; }
+  .pct { font-size: 32px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .pct small { font-size: 16px; font-weight: 600; margin-left: 1px; }
+  .pct.high { color: var(--accent); }
+  .pct.mid { color: var(--mid); }
+  .pct.low { color: var(--low); }
+  .name { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .desc { color: var(--muted); font-size: 14.5px; margin-top: 2px; }
+  .short { font-size: 14px; margin-top: 8px; }
+  .short span { color: var(--muted); }
+  .bar { height: 5px; border-radius: 3px; overflow: hidden; background: var(--line); margin-top: 10px; max-width: 360px; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .bar.mid i { background: var(--mid); }
+  .bar.low i { background: var(--low); }
+  .chev { width: 8px; height: 8px; margin-top: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); }
+  details[open] .chev { transform: rotate(-135deg); margin-top: 14px; }
+
+  .body { padding: 4px 10px 22px 102px; }
+  .note { background: var(--warn-bg); color: var(--warn-ink); padding: 9px 12px; border-radius: 4px; font-size: 14px; margin: 0 0 14px; }
+  .label { font-size: 14px; font-weight: 600; margin: 16px 0 6px; }
+  .label:first-child { margin-top: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { background: var(--accent-soft); color: var(--accent); font-size: 13.5px; padding: 2px 9px; border-radius: 4px; }
+  .need { margin: 0; padding: 0; list-style: none; }
+  .need li { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+  .need li:first-child { border-top: 1px solid var(--line); }
+  .need-skill { font-weight: 500; }
+  .course-line { margin-bottom: 3px; }
+  .course-hint { color: var(--muted); font-size: 14px; margin-bottom: 3px; }
+  .course-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .platform { color: var(--muted); font-size: 13.5px; margin-left: 6px; }
+  .done { margin: 0; color: var(--accent); font-size: 14.5px; }
 
   .vac-btn {
-    margin-top: 14px; background: transparent; color: var(--forest); border: 1px solid var(--forest);
-    padding: 8px 14px; border-radius: 8px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    margin-top: 18px; background: transparent; border: 1px solid var(--ink);
+    padding: 8px 14px; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer;
   }
   .vac-btn:disabled { opacity: .5; cursor: default; }
-  .vac-box { margin-top: 12px; font-size: 14px; }
-  .vac-note { color: var(--muted); background: var(--amber-soft); padding: 10px 12px; border-radius: 8px; }
-  .vac-summary { color: var(--muted); margin: 0 0 8px; }
-  .vac-item { display: block; padding: 9px 0; border-top: 1px solid var(--border); color: var(--text); text-decoration: none; }
+  .vac-box { margin-top: 12px; font-size: 14.5px; }
+  .vac-note { background: var(--warn-bg); color: var(--warn-ink); padding: 10px 12px; border-radius: 4px; }
+  .vac-summary { margin: 0 0 6px; }
+  .vac-summary span { display: block; color: var(--muted); }
+  .vac-item { display: block; padding: 9px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
   .vac-item:hover .vac-title { text-decoration: underline; }
   .vac-title { font-weight: 500; }
-  .vac-company { color: var(--muted); font-size: 13px; }
+  .vac-company { color: var(--muted); font-size: 13.5px; }
 
-  .history { margin-top: 36px; }
-  .history h2 { font-size: 18px; margin-bottom: 10px; }
-  .hist-item { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border); font-size: 14px; }
-  .hist-meta { color: var(--muted); white-space: nowrap; }
+  .more-btn { display: block; width: 100%; margin-top: 14px; padding: 11px; background: transparent; border: 1px solid var(--line); border-radius: 4px; font-size: 14.5px; font-weight: 500; cursor: pointer; }
+  .more-btn:hover { border-color: var(--ink); }
 
-  footer { margin-top: 40px; font-size: 13px; color: var(--muted); max-width: 70ch; }
+  .history { margin-top: 40px; }
+  .history h2 { font-size: 16px; margin-bottom: 8px; }
+  .hist-item { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+  .hist-meta { color: var(--muted); font-size: 13.5px; text-align: right; }
+
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); max-width: 72ch; }
 
   @media (max-width: 920px) {
-    .layout { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; gap: 28px; }
     .skills-panel { position: static; max-height: none; }
     .groups { overflow: visible; }
   }
-  @media (max-width: 520px) {
-    .page { padding: 30px 16px 56px; }
-    .gap-item { flex-direction: column; gap: 2px; }
-    .gap-course { text-align: left; }
+  @media (max-width: 560px) {
+    .page { padding: 28px 16px 48px; }
+    .row summary { grid-template-columns: 60px minmax(0, 1fr) 16px; gap: 12px; }
+    .pct { font-size: 26px; }
+    .body { padding-left: 4px; }
+    .need li { grid-template-columns: 1fr; gap: 4px; }
+    .hist-item { flex-direction: column; gap: 0; }
+    .hist-meta { text-align: left; }
   }
 </style>
 </head>
 <body>
 <div class="page">
   <header>
-    <div class="kicker">Смена профессии</div>
-    <h1>С чего начинается новая профессия</h1>
-    <p class="lede">Отметьте, что вы уже умеете. Сервис покажет, куда ваши навыки переносятся, чего не хватает и что стоит выучить.</p>
+    <h1>Какая профессия подойдёт с вашими навыками</h1>
+    <p class="lede">Отметьте, что вы уже умеете делать. Мы покажем, где эти навыки пригодятся, чего не хватает и где этому научиться.</p>
+    <p class="stat" id="stat" hidden></p>
   </header>
 
   <div class="layout">
     <aside class="skills-panel">
       <h2>Ваши навыки</h2>
-      <p class="hint">Всё, что применяли на практике хотя бы раз</p>
-      <input class="search" id="search" type="search" placeholder="Найти навык…" autocomplete="off">
+      <p class="hint">Отмечайте всё, что делали на практике, даже если не на работе.</p>
+      <input class="search" id="search" type="search" placeholder="Поиск по навыкам" autocomplete="off" aria-label="Поиск по навыкам">
       <div class="groups" id="groups"></div>
       <div class="actions">
         <div class="actions-row">
@@ -191,17 +205,17 @@
 
     <main>
       <div id="results">
-        <div class="placeholder">Выберите навыки слева и нажмите «Подобрать профессии».</div>
+        <div class="placeholder">Отметьте навыки слева и нажмите «Подобрать профессии». Здесь появится список подходящих профессий.</div>
       </div>
       <section class="history" id="historyBox" hidden>
-        <h2>Недавние подборы</h2>
+        <h2>Ваши прошлые подборы</h2>
         <div id="history"></div>
       </section>
     </main>
   </div>
 
   <footer>
-    Для навыков из онлайн-сферы даны ссылки на курсы Нетологии и поиск по Skillbox. Для практических профессий (уход, ремонт, красота, сфера услуг) курсы чаще всего проходят в колледжах и учебных центрах, поэтому дана ссылка на поиск, добавьте в запрос свой город. Вакансии и зарплаты подтягиваются из официальных API job-сайтов, если подключены ключи.
+    Для офисных навыков даём ссылки на курсы Нетологии и поиск по Skillbox. Для практических профессий (уход, ремонт, красота, сервис) учатся чаще в колледжах и учебных центрах, поэтому даём подсказки и ссылку на поиск: добавьте в запрос свой город. Вакансии и зарплаты берём с hh.ru и SuperJob, если подключены ключи.
   </footer>
 </div>
 
@@ -224,6 +238,8 @@
     }
   } catch (e) { clientId = 'anon'; }
 
+  const HUES = { data: 212, dev: 262, creative: 330, business: 28, people: 172, care: 350, home: 38, transport: 200, service: 100, beauty: 300 };
+  function tier(p) { return p >= 70 ? 'high' : p >= 40 ? 'mid' : 'low'; }
   const selected = new Set();
   const chipEls = [];
 
@@ -235,17 +251,29 @@
   async function loadCatalog() {
     const res = await fetch('/api/catalog');
     const data = await res.json();
+    if (data.professions_total) {
+      const st = $('#stat');
+      st.textContent = '';
+      st.appendChild(document.createTextNode('В базе '));
+      st.appendChild(el('b', null, String(data.professions_total)));
+      st.appendChild(document.createTextNode(' профессий: от аналитика и дизайнера до няни, электрика и сварщика.'));
+      st.hidden = false;
+    }
     const box = $('#groups');
     data.groups.forEach(g => {
       const group = el('div', 'group');
+      group.style.setProperty('--h', HUES[g.id] !== undefined ? HUES[g.id] : 210);
       group.appendChild(el('h3', null, g.title));
       const chips = el('div', 'chips');
       g.skills.forEach(s => {
         const b = el('button', 'chip', s.name);
         b.type = 'button';
+        b.setAttribute('aria-pressed', 'false');
         b.addEventListener('click', () => {
-          if (selected.has(s.id)) { selected.delete(s.id); b.classList.remove('active'); }
-          else { selected.add(s.id); b.classList.add('active'); }
+          const on = !selected.has(s.id);
+          if (on) selected.add(s.id); else selected.delete(s.id);
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
           updateCount();
         });
         chips.appendChild(b);
@@ -269,76 +297,96 @@
 
   $('#clear').addEventListener('click', () => {
     selected.clear();
-    chipEls.forEach(c => c.el.classList.remove('active'));
+    chipEls.forEach(c => { c.el.classList.remove('active'); c.el.setAttribute('aria-pressed', 'false'); });
     updateCount();
   });
 
-  function tier(pct) { return pct >= 70 ? 'high' : pct >= 40 ? 'mid' : 'low'; }
+  function shortGap(r) {
+    if (!r.missing.length) return 'Все ключевые навыки у вас уже есть';
+    const names = r.missing.slice(0, 2).map(m => m.skill);
+    const rest = r.missing.length - names.length;
+    return names.join(', ') + (rest > 0 ? ' и ещё ' + rest : '');
+  }
 
-  function renderCard(r, i) {
-    const card = el('article', 'card ' + tier(r.pct));
-    card.style.animationDelay = Math.min(i, 8) * 40 + 'ms';
+  function renderRow(r) {
+    const row = el('article', 'row');
+    const det = el('details');
+    const sum = el('summary');
 
-    const head = el('div', 'card-head');
-    head.appendChild(el('h3', 'card-title', r.name));
-    head.appendChild(el('span', 'card-pct', r.pct + '%'));
-    card.appendChild(head);
-    card.appendChild(el('p', 'card-desc', r.desc));
-    if (r.note) card.appendChild(el('p', 'card-note', r.note));
+    const pct = el('div', 'pct ' + tier(r.pct), String(r.pct));
+    pct.appendChild(el('small', null, '%'));
+    sum.appendChild(pct);
 
-    const track = el('div', 'track');
-    const fill = el('div', 'fill');
+    const who = el('div', 'who');
+    who.appendChild(el('div', 'name', r.name));
+    who.appendChild(el('div', 'desc', r.desc));
+    const short = el('div', 'short');
+    short.appendChild(el('span', null, r.missing.length ? 'Не хватает: ' : ''));
+    short.appendChild(document.createTextNode(shortGap(r)));
+    who.appendChild(short);
+    const bar = el('div', 'bar ' + tier(r.pct));
+    const fill = el('i');
     fill.style.width = r.pct + '%';
-    track.appendChild(fill);
-    card.appendChild(track);
+    bar.appendChild(fill);
+    who.appendChild(bar);
+    sum.appendChild(who);
+    sum.appendChild(el('span', 'chev'));
+    det.appendChild(sum);
+
+    const body = el('div', 'body');
+    if (r.note) body.appendChild(el('p', 'note', r.note));
 
     if (r.have.length) {
-      card.appendChild(el('div', 'label', 'Уже есть'));
+      body.appendChild(el('div', 'label', 'Что у вас уже есть'));
       const tags = el('div', 'tags');
       r.have.forEach(h => tags.appendChild(el('span', 'tag', h)));
-      card.appendChild(tags);
+      body.appendChild(tags);
     }
 
     if (r.missing.length) {
-      card.appendChild(el('div', 'label', 'Нужно освоить'));
-      const gap = el('div', 'gap');
+      body.appendChild(el('div', 'label', 'Чему стоит научиться'));
+      const list = el('ul', 'need');
       r.missing.forEach(m => {
-        const row = el('div', 'gap-item');
-        row.appendChild(el('span', 'gap-skill', m.skill));
-        const cs = el('span', 'gap-course');
+        const li = el('li');
+        li.appendChild(el('span', 'need-skill', m.skill));
+        const cs = el('div', 'need-how');
         if (m.hint) cs.appendChild(el('div', 'course-hint', m.hint));
         if (m.courses && m.courses.length) {
           m.courses.forEach(c => {
             if (!/^https?:\/\//.test(c.url)) return;
             const line = el('div', 'course-line');
-            const a = el('a', 'course-link', c.direct ? c.title + ' · ' + c.platform : c.title);
+            const a = el('a', 'course-link', c.title);
             a.href = c.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
             line.appendChild(a);
+            if (c.direct) line.appendChild(el('span', 'platform', c.platform));
             cs.appendChild(line);
           });
         } else if (!m.hint) {
-          cs.textContent = 'осваивается на практике';
+          cs.textContent = 'Осваивается на практике';
         }
-        row.appendChild(cs);
-        gap.appendChild(row);
+        li.appendChild(cs);
+        list.appendChild(li);
       });
-      card.appendChild(gap);
+      body.appendChild(list);
     } else {
-      card.appendChild(el('p', 'done', 'Все ключевые навыки профессии у вас уже есть.'));
+      body.appendChild(el('p', 'done', 'Для этой профессии вам ничего не нужно добирать.'));
     }
 
-    const btn = el('button', 'vac-btn', 'Вакансии и зарплата на рынке');
+    const btn = el('button', 'vac-btn', 'Показать вакансии и зарплату');
     btn.type = 'button';
     const vbox = el('div', 'vac-box');
     btn.addEventListener('click', () => loadVacancies(r.id, btn, vbox));
-    card.appendChild(btn);
-    card.appendChild(vbox);
-    return card;
+    body.appendChild(btn);
+    body.appendChild(vbox);
+
+    det.appendChild(body);
+    row.appendChild(det);
+    return row;
   }
 
   async function loadVacancies(id, btn, box) {
     btn.disabled = true;
-    btn.textContent = 'Загружаю…';
+    btn.textContent = 'Загружаем…';
     box.innerHTML = '';
     try {
       const res = await fetch('/api/vacancies', {
@@ -348,11 +396,12 @@
       const v = await res.json();
       if (!v.available) {
         box.appendChild(el('div', 'vac-note',
-          'Данные о вакансиях пока недоступны (' + v.reason + '). Подбор профессий и курсов от этого не зависит.'));
+          'Вакансии сейчас недоступны: ' + v.reason + '. Подбор профессий и курсов работает как обычно.'));
       } else {
-        let s = 'Источник: ' + v.source + ' · найдено вакансий: ' + v.total;
-        if (v.median_salary) s += ' · медианная зарплата ≈ ' + v.median_salary.toLocaleString('ru-RU') + ' ₽';
-        box.appendChild(el('p', 'vac-summary', s));
+        const sum = el('p', 'vac-summary', 'Найдено вакансий: ' + v.total);
+        if (v.median_salary) sum.appendChild(el('span', null, 'Медианная зарплата примерно ' + v.median_salary.toLocaleString('ru-RU') + ' ₽'));
+        sum.appendChild(el('span', null, 'Источник: ' + v.source));
+        box.appendChild(sum);
         v.items.forEach(it => {
           const ok = typeof it.url === 'string' && /^https?:\/\//.test(it.url);
           const a = el(ok ? 'a' : 'div', 'vac-item');
@@ -364,16 +413,16 @@
       }
       btn.remove();
     } catch (e) {
-      box.appendChild(el('div', 'vac-note', 'Не удалось связаться с сервером.'));
+      box.appendChild(el('div', 'vac-note', 'Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.'));
       btn.disabled = false;
-      btn.textContent = 'Попробовать снова';
+      btn.textContent = 'Повторить';
     }
   }
 
   async function runMatch() {
     const out = $('#results');
     out.innerHTML = '';
-    out.appendChild(el('div', 'placeholder', 'Считаю…'));
+    out.appendChild(el('div', 'placeholder', 'Считаем совпадения…'));
     try {
       const res = await fetch('/api/match', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -382,19 +431,21 @@
       const data = await res.json();
       out.innerHTML = '';
       if (!data.results.length) {
-        out.appendChild(el('div', 'placeholder', 'Пока нет пересечений с базой профессий — отметьте больше навыков.'));
+        out.appendChild(el('div', 'placeholder', 'С такими навыками совпадений не нашлось. Отметьте ещё несколько и повторите.'));
         return;
       }
-      out.appendChild(el('h2', 'results-title', 'Куда можно перейти'));
-      out.appendChild(el('p', 'results-sub', 'Профессии, отсортированные по доле ваших навыков в их требованиях'));
+      out.appendChild(el('h2', 'results-title', 'Подходящие профессии'));
+      out.appendChild(el('p', 'results-sub', 'Процент показывает, какая часть требований профессии уже закрыта вашими навыками. Нажмите на профессию, чтобы увидеть детали.'));
+      const list = el('div', 'list');
       const FIRST = 8;
-      data.results.slice(0, FIRST).forEach((r, i) => out.appendChild(renderCard(r, i)));
+      data.results.slice(0, FIRST).forEach(r => list.appendChild(renderRow(r)));
+      out.appendChild(list);
       const rest = data.results.slice(FIRST);
       if (rest.length) {
-        const more = el('button', 'more-btn', 'Показать ещё профессии: ' + rest.length);
+        const more = el('button', 'more-btn', 'Показать ещё ' + rest.length);
         more.type = 'button';
         more.addEventListener('click', () => {
-          rest.forEach((r, i) => out.insertBefore(renderCard(r, i), more));
+          rest.forEach(r => list.appendChild(renderRow(r)));
           more.remove();
         });
         out.appendChild(more);
@@ -403,7 +454,7 @@
       if (window.innerWidth <= 920) out.scrollIntoView({ behavior: 'smooth' });
     } catch (e) {
       out.innerHTML = '';
-      out.appendChild(el('div', 'placeholder', 'Ошибка соединения с сервером. Запущен ли main.py?'));
+      out.appendChild(el('div', 'placeholder', 'Не удалось получить результат: нет связи с сервером. Обновите страницу и повторите.'));
     }
   }
   $('#go').addEventListener('click', runMatch);
@@ -416,8 +467,8 @@
       box.innerHTML = '';
       data.items.forEach(h => {
         const row = el('div', 'hist-item');
-        row.appendChild(el('span', null, h.profession + ' — ' + h.pct + '%'));
-        row.appendChild(el('span', 'hist-meta', h.skills_count + ' навыков · ' + (h.time || '').slice(0, 16)));
+        row.appendChild(el('span', null, h.profession + ', ' + h.pct + '%'));
+        row.appendChild(el('span', 'hist-meta', 'навыков: ' + h.skills_count + ', ' + (h.time || '').slice(0, 16)));
         box.appendChild(row);
       });
       $('#historyBox').hidden = data.items.length === 0;
