@@ -1,0 +1,39 @@
+- name: Start maintenance
+  hosts: "{{ target_group | default('testing') }}"
+  remote_user: "{{ user }}"
+  gather_facts: false
+  become: true
+
+  vars:
+    ansible_port: '{{ ssh_port }}'
+    ansible_ssh_private_key_file: "~/.ssh/{{ server_name }}/{{ server_name }}_key_ed25519"
+
+  tasks:
+    - name: Installing Packages
+      ansible.builtin.apt:
+        name: "{{ default_packages + (extra_packages | default([])) }}"
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+        lock_timeout: 300
+      tags: packages
+
+    - name: Updating
+      ansible.builtin.apt:
+        upgrade: full
+        update_cache: true
+        cache_valid_time: 3600
+        lock_timeout: 300
+      tags: [update, never]
+
+    - name: Reboot
+      block:
+        - name: Reboot immediately and wait
+          ansible.builtin.reboot:
+            msg: "Rebooting machine..."
+          when: time is not defined or time == '' or time == 'now'
+
+        - name: Schedule one-time reboot
+          ansible.builtin.command: "shutdown --reboot {{ time }}"
+          when: time is defined and time != '' and time != 'now'
+      tags: [reboot, never]
