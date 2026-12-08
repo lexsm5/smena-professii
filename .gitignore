@@ -3,3 +3,10 @@
 __pycache__/
 *.pyc
 .env
+
+#ansible
+.ansible-retry
+roles/geerlingguy.*
+roles/robertdebock.*
+roles/claranet.*
+.vaultpass
