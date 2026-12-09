@@ -15,9 +15,11 @@ playbooks/
 ## bootstrap.yml
 ### Tags:
 `stage1` `stage2`
+### Vars:
+`ssh_auth_mode` - set an authentication method: *key (default)*, *password* or *both*
 ### Run:
 ```shell
-ansible-playbook playbooks/bootstrap.yml -e "target_group=all"
+ansible-playbook playbooks/bootstrap.yml -e "target_group=all ssh_auth_mode=key"
 ```
 ---
 ## maintenance.yml
