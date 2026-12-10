@@ -1,0 +1,12 @@
+roles:
+  - name: geerlingguy.docker
+    version: 8.0.0
+
+  - name: robertdebock.fail2ban
+    version: 5.0.6
+
+  - name: claranet.motd
+    version: 2.2.0
+
+  - name: geerlingguy.swap
+    version: 2.1.0

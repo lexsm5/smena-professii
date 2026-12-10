@@ -1,0 +1,29 @@
+- name: Disable ICMP
+  hosts: "{{ target_group | default('testing') }}"
+  become: true
+  remote_user: "{{ user }}"
+  vars:
+    ansible_port: 53535
+    ansible_ssh_private_key_file: "/home/{{ user }}/.ssh/{{ server_name }}/{{ server_name }}_key_ed25519"
+    ansible_ssh_common_args: "-o StrictHostKeyChecking=no"
+
+  tasks:
+    - name: Block incoming ICMP echo-request (IPv4)
+      ansible.builtin.iptables:
+        ip_version: ipv4
+        chain: INPUT
+        jump: DROP
+        protocol: icmp
+        action: insert
+        icmp_type: echo-request
+
+    - name: Block incoming ICMP echo-request (IPv6)
+      ansible.builtin.iptables:
+        ip_version: ipv6
+        chain: INPUT
+        protocol: ipv6-icmp
+        icmp_type: echo-request
+        jump: DROP
+        action: insert
+
+

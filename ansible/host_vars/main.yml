@@ -1,0 +1,8 @@
+user_password: ""
+ansible_become_password: "{{ user_password }}" #do not change
+initial_password: "" #root pw
+server_name: ""
+ansible_host: 192.168.1.800
+swap_size: ""  #mb
+extra_packages: []
+#ansible_private_key_file: ~/.ssh/server/server_key_ed25519

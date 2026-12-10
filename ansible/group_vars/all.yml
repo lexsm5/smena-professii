@@ -1,0 +1,14 @@
+user: "admin"
+default_packages:
+  - python3
+  - nginx
+  - fail2ban
+  - git
+  - ufw
+  - bash-completion
+  - btop
+  - systemd-timesyncd
+
+
+timezone: "Europe/Moscow"
+ssh_port: 53535
