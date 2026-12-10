@@ -6,7 +6,7 @@
 <title>Смена профессии</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #F4F2EE;
@@ -24,7 +24,9 @@
     --chip-l: 36%;
     --chip-s: 52%;
     --chip-fg: #FFFFFF;
-    font-family: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mark: #FFE27A;
+    --mark-ink: #1A2230;
+    font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -43,6 +45,8 @@
       --chip-l: 66%;
       --chip-s: 48%;
       --chip-fg: #10161D;
+      --mark: #E8C84E;
+      --mark-ink: #15171B;
     }
   }
 
@@ -54,8 +58,8 @@
   .page { max-width: 1160px; margin: 0 auto; padding: 40px 24px 64px; }
 
   header { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
-  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.12; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 10px; max-width: 24ch; }
-  .lede { margin: 0; color: var(--muted); max-width: 58ch; }
+  h1 { font-size: clamp(30px, 4.2vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.025em; margin: 0 0 10px; }
+  .lede { margin: 0; color: var(--muted); }
   .stat { margin: 14px 0 0; font-size: 14.5px; color: var(--muted); }
   .stat b { color: var(--ink); font-weight: 600; }
 
@@ -70,18 +74,22 @@
     background: var(--surface); color: var(--ink); font: inherit; font-size: 14.5px; margin-bottom: 14px;
   }
   .groups { overflow-y: auto; flex: 1; padding-right: 6px; margin-right: -6px; }
+  .groups { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .groups::-webkit-scrollbar { width: 8px; }
+  .groups::-webkit-scrollbar-track { background: transparent; }
+  .groups::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; border: 2px solid var(--bg); }
+  .groups::-webkit-scrollbar-thumb:hover { background: var(--muted); }
   .group { margin-bottom: 18px; }
-  .group h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
-  .group h3::before { content: ''; width: 10px; height: 10px; border-radius: 2px; background: hsl(var(--h, 210) var(--chip-s) var(--chip-l)); flex: none; }
+  .group h3 { font-size: 13.5px; font-weight: 600; color: var(--muted); margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
   .chips { display: flex; flex-wrap: wrap; gap: 5px; }
   .chip {
     border: 1px solid var(--line); background: var(--surface);
     padding: 5px 10px; border-radius: 4px; font-size: 14px; cursor: pointer;
   }
   .chip { transition: background .12s, border-color .12s, transform .12s; }
-  .chip:hover { border-color: hsl(var(--h, 210) var(--chip-s) var(--chip-l)); }
+  .chip:hover { border-color: var(--muted); }
   .chip:active { transform: scale(.96); }
-  .chip.active { background: hsl(var(--h, 210) var(--chip-s) var(--chip-l)); border-color: transparent; color: var(--chip-fg); font-weight: 500; }
+  .chip.active { background: var(--mark); border-color: transparent; color: var(--mark-ink); font-weight: 500; border-radius: 3px 7px 4px 8px / 7px 3px 8px 4px; }
   .chip[hidden], .group[hidden] { display: none; }
 
   .actions { padding-top: 14px; margin-top: 6px; border-top: 1px solid var(--line); }
@@ -91,12 +99,12 @@
     width: 100%; background: var(--accent); color: var(--on-accent); border: none;
     padding: 12px; border-radius: 4px; font-size: 15px; font-weight: 600; cursor: pointer;
   }
-  .primary:disabled { opacity: .35; cursor: not-allowed; }
+  .primary:disabled { background: var(--surface); color: var(--muted); border: 1px solid var(--line); font-weight: 500; cursor: not-allowed; }
 
   /* ---------- результаты ---------- */
   .results-title { font-size: 22px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.01em; }
   .results-sub { color: var(--muted); font-size: 14.5px; margin: 0 0 14px; max-width: 60ch; }
-  .placeholder { border: 1px dashed var(--line); border-radius: 4px; padding: 40px 24px; color: var(--muted); font-size: 15px; }
+  .placeholder { min-height: 320px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 32px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: 15px; }
 
   .list { border-top: 2px solid var(--ink); }
   .row { border-bottom: 1px solid var(--line); }
@@ -129,7 +137,8 @@
   .label { font-size: 14px; font-weight: 600; margin: 16px 0 6px; }
   .label:first-child { margin-top: 0; }
   .tags { display: flex; flex-wrap: wrap; gap: 5px; }
-  .tag { background: var(--accent-soft); color: var(--accent); font-size: 13.5px; padding: 2px 9px; border-radius: 4px; }
+  .tag { background: var(--mark); color: var(--mark-ink); font-size: 13.5px; padding: 2px 9px; border-radius: 4px; }
+  .tag.miss { background: transparent; color: var(--ink); border: 1px solid var(--line); }
   .need { margin: 0; padding: 0; list-style: none; }
   .need li { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
   .need li:first-child { border-top: 1px solid var(--line); }
@@ -162,7 +171,8 @@
   .hist-item { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
   .hist-meta { color: var(--muted); font-size: 13.5px; text-align: right; }
 
-  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); max-width: 72ch; }
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+  footer p { margin: 0; }
 
   @media (max-width: 920px) {
     .layout { grid-template-columns: 1fr; gap: 28px; }
@@ -183,7 +193,7 @@
 <body>
 <div class="page">
   <header>
-    <h1>Какая профессия подойдёт с вашими навыками</h1>
+    <h1>Какая профессия подойдёт с&nbsp;вашими навыками</h1>
     <p class="lede">Отметьте, что вы уже умеете делать. Мы покажем, где эти навыки пригодятся, чего не хватает и где этому научиться.</p>
     <p class="stat" id="stat" hidden></p>
   </header>
@@ -199,13 +209,13 @@
           <span id="count">Выбрано: 0</span>
           <button class="link-btn" id="clear" type="button">Сбросить</button>
         </div>
-        <button class="primary" id="go" type="button" disabled>Подобрать профессии</button>
+        <button class="primary" id="go" type="button" disabled>Отметьте хотя бы один навык</button>
       </div>
     </aside>
 
     <main>
       <div id="results">
-        <div class="placeholder">Отметьте навыки слева и нажмите «Подобрать профессии». Здесь появится список подходящих профессий.</div>
+        <div class="placeholder">Здесь появятся подходящие профессии</div>
       </div>
       <section class="history" id="historyBox" hidden>
         <h2>Ваши прошлые подборы</h2>
@@ -214,9 +224,9 @@
     </main>
   </div>
 
-  <footer>
-    Для офисных навыков даём ссылки на курсы Нетологии и поиск по Skillbox. Для практических профессий (уход, ремонт, красота, сервис) учатся чаще в колледжах и учебных центрах, поэтому даём подсказки и ссылку на поиск: добавьте в запрос свой город. Вакансии и зарплаты берём с hh.ru и SuperJob, если подключены ключи.
-  </footer>
+  <footer><p>
+    Для офисных навыков даём ссылки на курсы Нетологии и поиск по Skillbox. Для практических профессий (уход, ремонт, красота, сервис) учатся чаще в колледжах и учебных центрах, поэтому даём подсказки и ссылку на поиск: добавьте в запрос свой город. Вакансии и зарплаты берём с hh.ru и SuperJob.
+  </p></footer>
 </div>
 
 <script>
@@ -246,11 +256,18 @@
   function updateCount() {
     $('#count').textContent = 'Выбрано: ' + selected.size;
     $('#go').disabled = selected.size === 0;
+    $('#go').textContent = selected.size ? 'Подобрать профессии' : 'Отметьте хотя бы один навык';
   }
 
   async function loadCatalog() {
-    const res = await fetch('/api/catalog');
-    const data = await res.json();
+    let data;
+    try {
+      const res = await fetch('/api/catalog');
+      data = await res.json();
+    } catch (e) {
+      $('#groups').appendChild(el('p', 'hint', 'Список навыков не загрузился. Откройте страницу через сервер (python main1.py) и обновите её.'));
+      return;
+    }
     if (data.professions_total) {
       const st = $('#stat');
       st.textContent = '';
