@@ -1,0 +1,10 @@
+
+Checking playbooks/bootstrap.yml
+PASS: playbooks/bootstrap.yml
+
+Checking playbooks/disable_icmp.yml
+FAIL: playbooks/disable_icmp.yml
+
+Checking playbooks/maintenance.yml
+PASS: playbooks/maintenance.yml
+Simulated exit: 1 (expected 1)

@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="10" failures="5" skipped="0" tests="15" time="5.118" timestamp="2026-12-10T20:36:36.389714+00:00" hostname="0b1fd996ca6c"><testcase classname="qa.ui.test_browser" name="test_select_search_reset" time="1.742"><error message="failed on setup with &quot;playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;&quot;">qa/ui/test_browser.py:54: in page
+    page.goto(server[0]); expect(page.locator('.chip')).to_have_count(86)
+    ^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</error></testcase><testcase classname="qa.ui.test_browser" name="test_main_route[light-360]" time="0.095"><failure message="playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;">qa/ui/test_browser.py:77: in test_main_route
+    p=context.new_page(); p.goto(server[0]); expect(p.locator('.chip')).to_have_count(86)
+                          ^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</failure></testcase><testcase classname="qa.ui.test_browser" name="test_main_route[light-1280]" time="0.095"><failure message="playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;">qa/ui/test_browser.py:77: in test_main_route
+    p=context.new_page(); p.goto(server[0]); expect(p.locator('.chip')).to_have_count(86)
+                          ^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</failure></testcase><testcase classname="qa.ui.test_browser" name="test_main_route[dark-360]" time="0.091"><failure message="playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;">qa/ui/test_browser.py:77: in test_main_route
+    p=context.new_page(); p.goto(server[0]); expect(p.locator('.chip')).to_have_count(86)
+                          ^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</failure></testcase><testcase classname="qa.ui.test_browser" name="test_main_route[dark-1280]" time="0.100"><failure message="playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;">qa/ui/test_browser.py:77: in test_main_route
+    p=context.new_page(); p.goto(server[0]); expect(p.locator('.chip')).to_have_count(86)
+                          ^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</failure></testcase><testcase classname="qa.ui.test_browser" name="test_history_profiles_reload_restart" time="0.120"><failure message="playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;">qa/ui/test_browser.py:89: in test_history_profiles_reload_restart
+    p=a.new_page(); p.goto(server[0]); expect(p.locator('.chip')).to_have_count(86); choose(p); match(p)
+                    ^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</failure></testcase><testcase classname="qa.ui.test_browser" name="test_vacancy_unavailable_ui" time="0.082"><error message="failed on setup with &quot;playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;&quot;">qa/ui/test_browser.py:54: in page
+    page.goto(server[0]); expect(page.locator('.chip')).to_have_count(86)
+    ^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</error></testcase><testcase classname="qa.ui.test_browser" name="test_empty_search_message" time="0.069"><error message="failed on setup with &quot;playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;&quot;">qa/ui/test_browser.py:54: in page
+    page.goto(server[0]); expect(page.locator('.chip')).to_have_count(86)
+    ^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</error></testcase><testcase classname="qa.ui.test_browser" name="test_clear_disabled_when_empty" time="0.078"><error message="failed on setup with &quot;playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;&quot;">qa/ui/test_browser.py:54: in page
+    page.goto(server[0]); expect(page.locator('.chip')).to_have_count(86)
+    ^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</error></testcase><testcase classname="qa.ui.test_browser" name="test_match_pending_disabled" time="0.069"><error message="failed on setup with &quot;playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;&quot;">qa/ui/test_browser.py:54: in page
+    page.goto(server[0]); expect(page.locator('.chip')).to_have_count(86)
+    ^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</error></testcase><testcase classname="qa.ui.test_browser" name="test_catalog_http_error" time="0.080"><error message="failed on setup with &quot;playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;&quot;">qa/ui/test_browser.py:54: in page
+    page.goto(server[0]); expect(page.locator('.chip')).to_have_count(86)
+    ^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</error></testcase><testcase classname="qa.ui.test_browser" name="test_match_http_error" time="0.089"><error message="failed on setup with &quot;playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;&quot;">qa/ui/test_browser.py:54: in page
+    page.goto(server[0]); expect(page.locator('.chip')).to_have_count(86)
+    ^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</error></testcase><testcase classname="qa.ui.test_browser" name="test_mobile_actions_fixed" time="0.084"><error message="failed on setup with &quot;playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;&quot;">qa/ui/test_browser.py:54: in page
+    page.goto(server[0]); expect(page.locator('.chip')).to_have_count(86)
+    ^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</error></testcase><testcase classname="qa.ui.test_browser" name="test_results_count" time="0.092"><error message="failed on setup with &quot;playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;&quot;">qa/ui/test_browser.py:54: in page
+    page.goto(server[0]); expect(page.locator('.chip')).to_have_count(86)
+    ^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</error></testcase><testcase classname="qa.ui.test_browser" name="test_history_date_format" time="0.408"><error message="failed on setup with &quot;playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:58841/&quot;, waiting until &quot;load&quot;&quot;">qa/ui/test_browser.py:54: in page
+    page.goto(server[0]); expect(page.locator('.chip')).to_have_count(86)
+    ^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:9050: in goto
+    self._sync(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py:552: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py:153: in goto
+    await self._channel.send(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:58841/
+E   Call log:
+E     - navigating to "http://127.0.0.1:58841/", waiting until "load"</error></testcase></testsuite></testsuites>
