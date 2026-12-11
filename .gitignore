@@ -10,3 +10,8 @@ roles/geerlingguy.*
 roles/robertdebock.*
 roles/claranet.*
 .vaultpass
+
+*.7z
+*.zip
+*.rar
+*.tar.gz
